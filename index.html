@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>laz3ar & yassmin ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+    background:
+        radial-gradient(circle at 20% 30%, #ff4d6d, transparent 40%),
+        radial-gradient(circle at 80% 70%, #ff1a1a, transparent 40%),
+        linear-gradient(135deg, #590d22, #800f2f, #c9184a);
+    background-size:200% 200%;
+    animation:gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:radial-gradient(white 1px, transparent 1px);
+    background-size:40px 40px;
+    opacity:0.08;
+    animation:starsMove 25s linear infinite;
+}
+
+@keyframes starsMove{
+    from{transform:translateY(0);}
+    to{transform:translateY(-150px);}
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:900px;
+    height:900px;
+    background:radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+    border-radius:50%;
+    filter:blur(120px);
+    animation:glowMove 6s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove{
+    from{transform:translate(-200px,-100px);}
+    to{transform:translate(200px,150px);}
+}
+
+.container{
+    position:relative;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    padding:60px 80px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 0 60px rgba(0,0,0,0.5);
+    z-index:2;
+    width:650px;
+    max-width:90%;
+}
+
+.heart{
+    width:250px;
+    height:250px;
+    background:#ff8fa3;
+    position:relative;
+    transform:rotate(-45deg);
+    margin:0 auto 50px auto;
+    animation:beat 1s infinite;
+    box-shadow:0 0 80px #ff4d6d;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    width:250px;
+    height:250px;
+    background:#ff8fa3;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart::before{
+    top:-125px;
+    left:0;
+}
+
+.heart::after{
+    left:125px;
+    top:0;
+}
+
+@keyframes beat{
+    0%{transform:rotate(-45deg) scale(1);}
+    50%{transform:rotate(-45deg) scale(1.12);}
+    100%{transform:rotate(-45deg) scale(1);}
+}
+
+h1{
+    font-size:34px;
+    margin-bottom:30px;
+}
+
+button{
+    padding:14px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+.yes{
+    background:white;
+    color:#c9184a;
+    font-weight:bold;
+}
+
+.no{
+    background:black;
+    color:white;
+    position:absolute;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#result{
+    margin-top:30px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.floating-heart{
+    position:absolute;
+    font-size:20px;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="heart"></div>
+
+    <h1>Can you be my girlfriend? 💕</h1>
+
+    <button class="yes" onclick="yesClick()">Yes</button>
+    <button class="no" id="noBtn">No</button>
+
+    <div id="result"></div>
+
+    <audio id="loveSong" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+</div>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+    const x=Math.random()*(window.innerWidth-150);
+    const y=Math.random()*(window.innerHeight-80);
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+});
+
+function yesClick(){
+    document.getElementById("result").innerHTML="I LOVE YOU FOREVER ❤️💍";
+    document.getElementById("loveSong").play();
+}
+
+noBtn.onclick=function(){
+    document.getElementById("result").innerHTML="fuck you 😭";
+};
+
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("floating-heart");
+    heart.innerText="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*25+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
